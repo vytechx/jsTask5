@@ -1,20 +1,21 @@
-const apiKey = 'reqres-free-v1';
-function fetchUser(value) {
+const apiKey = {'x-api-key':'reqres-free-v1'};
+function fetchUser(header) {
     (async () => {
         try {
             const response = await fetch('https://reqres.in/api/users?delay=1', {
                 method: 'GET',
-                headers: {
-                    'x-api-key': value
-                }
+                headers: header
             });
             const data = await response.json();
             await new Promise(resolve => setTimeout(resolve, 1000));
-            let names = await data.data.map(user => {
+            console.log(data);
+            let names = data.data.map(user => {
                 return user.first_name + ' ' + user.last_name;
             });
             for (let name of names) {
-                console.log(name);
+                const nameElem = document.createElement('div');
+                nameElem.textContent = name;
+                document.getElementById('result').appendChild(nameElem);
             }
             console.log("Done.");
         } catch (error) {
@@ -41,5 +42,5 @@ document.getElementById('right-button').addEventListener('click', () => {
 });
 document.getElementById('wrong-button').addEventListener('click', () => {
     loading();
-    fetchUser('');
+    fetchUser(null);
 });
